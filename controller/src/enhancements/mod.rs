@@ -42,6 +42,9 @@ pub use spectators_list::*;
 mod aim;
 pub use aim::*;
 
+mod autoaim;
+pub use autoaim::*;
+
 mod grenade_helper;
 pub use grenade_helper::*;
 
