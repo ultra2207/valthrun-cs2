@@ -232,7 +232,7 @@ pub struct AppSettings {
     #[serde(default = "bool_true")]
     pub bomb_label: bool,
 
-    #[serde(default = "bool_false")]
+    #[serde(default = "bool_true")]
     pub spectators_list: bool,
 
     #[serde(default = "bool_true")]
@@ -259,10 +259,10 @@ pub struct AppSettings {
     #[serde(default = "default_u32::<400>")]
     pub trigger_bot_shot_duration: u32,
 
-    #[serde(default = "bool_false")]
+    #[serde(default = "bool_true")]
     pub trigger_bot_check_target_after_delay: bool,
 
-    #[serde(default = "bool_false")]
+    #[serde(default = "bool_true")]
     pub aim_assist_recoil: bool,
 
     #[serde(default = "default_u32::<1>")]
@@ -271,7 +271,7 @@ pub struct AppSettings {
     #[serde(default = "bool_true")]
     pub hide_overlay_from_screen_capture: bool,
 
-    #[serde(default = "bool_false")]
+    #[serde(default = "bool_true")]
     pub render_debug_window: bool,
 
     #[serde(default = "bool_true")]
@@ -280,11 +280,20 @@ pub struct AppSettings {
     #[serde(default)]
     pub web_radar_url: Option<String>,
 
-    #[serde(default = "bool_false")]
+    #[serde(default = "bool_true")]
     pub web_radar_advanced_settings: bool,
 
     #[serde(default = "bool_true")]
     pub sniper_crosshair: bool,
+
+    #[serde(default = "bool_true")]
+    pub autoaim_enabled: bool,
+
+    #[serde(default = "default_f32::<250, 1>")]
+    pub autoaim_max_distance: f32,
+
+    #[serde(default = "bool_true")]
+    pub autoaim_team_check: bool,
 
     #[serde(flatten, with = "serde_prefix_grenade_helper")]
     pub grenade_helper: GrenadeSettings,

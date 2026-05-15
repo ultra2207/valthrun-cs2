@@ -73,6 +73,7 @@ use crate::{
     enhancements::{
         sniper_crosshair::SniperCrosshair,
         AntiAimPunsh,
+        AutoAim,
         BombInfoIndicator,
         BombLabelIndicator,
         PlayerESP,
@@ -89,6 +90,7 @@ use crate::{
 
 mod dialog;
 mod enhancements;
+mod human_mouse;
 mod settings;
 mod utils;
 mod view;
@@ -598,6 +600,7 @@ fn real_main(args: &AppArgs) -> anyhow::Result<()> {
 
         enhancements: vec![
             Rc::new(RefCell::new(AntiAimPunsh::new(cvar_sensitivity))),
+            Rc::new(RefCell::new(AutoAim::new())),
             Rc::new(RefCell::new(PlayerESP::new())),
             Rc::new(RefCell::new(SpectatorsListIndicator::new())),
             Rc::new(RefCell::new(BombInfoIndicator::new())),
@@ -660,6 +663,7 @@ fn real_main(args: &AppArgs) -> anyhow::Result<()> {
             }
 
             if let Err(err) = app.update(ui) {
+                log::error!("update error: {:#}", err);
                 if update_fail_count >= 10 {
                     log::error!("Over 10 errors occurred. Waiting 1s and try again.");
                     log::error!("Last error: {:#}", err);
